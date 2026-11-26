@@ -1,0 +1,69 @@
+services:
+  backend:
+    container_name: backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://postgres:4758@db:5432/financedb?schema=public
+      - JWT_SECRET=CjQjUaPdb/yMeH67oFO8hm8ay9/IFLvjCfwoYNKty3s=
+    ports:
+      - 3000:3000
+    env_file:
+      - ./backend/.env
+    networks:
+      - finance-app-network
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - uploads:/app/uploads
+    depends_on:
+      - db
+  frontend:
+    container_name: frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - 4000:3000
+    networks:
+      - finance-app-network
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - WATCHPACK_POLLING=true
+    develop:
+      watch:
+        # Sincroniza alterações de código instantaneamente sem precisar de rebuild
+        - action: sync
+          path: ./frontend
+          target: /app
+          ignore:
+            - node_modules/
+            - .next/
+        # Faz rebuild automático se alterares o package.json (ex: instalar novas bibliotecas)
+        - action: rebuild
+          path: ./frontend/package.json
+  db: 
+    image: postgres:18
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 4758
+      POSTGRES_DB: financedb
+    ports:
+      - 5432:5432
+    networks:
+      - finance-app-network
+    volumes:
+      - banco-data:/var/lib/postgresql
+volumes:
+  banco-data:
+  uploads:
+networks:
+    finance-app-network:
+      driver: bridge
