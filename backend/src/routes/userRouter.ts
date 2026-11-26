@@ -1,15 +1,15 @@
 import express from 'express'
 import { privateRoute } from '../config/passport.js'
 import { userControllers } from '../controllers/userControllers.js'
+import { handlePhotoUpload } from '../middleware/handlePhoto,.js'
 const router = express.Router()
 
 
-router.post('/register',(req, res, next) => {
-    console.log("=== O QUE CHEGOU NO REQ.BODY ===", req.body);
-  next()
-}, userControllers.createUser )
+router.post('/register',userControllers.createUser )
 router.post('/login',userControllers.login )
 router.get('/list',privateRoute, userControllers.listUsers )
+router.get('/userArea/:id',privateRoute, userControllers.userArea )
+router.put('/userArea/:id',privateRoute, handlePhotoUpload, userControllers.updateUser )
 
 
 export default router

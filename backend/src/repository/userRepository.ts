@@ -1,7 +1,7 @@
 
 
 import { prisma } from "../libs/prisma.js";
-import type { CreateuUserDTO } from "../schemas/userSchemas.js";
+import type { CreateuUserDTO, updateUserDTO } from "../schemas/userSchemas.js";
 
 
 export const userRepository = {
@@ -9,15 +9,16 @@ export const userRepository = {
         return prisma.user.create({
             data
         })
+
      },
-    async findByEmail(email:string){
-        return prisma.user.findUnique({
-            where:{email}
+    async findByEmail(email:string, excludeId?:string ){
+        return prisma.user.findFirst({
+            where:{email, ...(excludeId ? {NOT:{id:excludeId}}: {})},
         })
     },
-    async findByCPF(cpf:string){
-        return prisma.user.findUnique({
-            where:{cpf}
+    async findByCPF(cpf:string, excludeId?:string){
+        return prisma.user.findFirst ({
+            where:{cpf, ...(excludeId ? {NOT:{id:excludeId}}: {})}
         })
     },
     async findById(id:string){
@@ -26,6 +27,30 @@ export const userRepository = {
         })
     },
     async list(){
-        return prisma.user.findMany({})
+        return prisma.user.findMany({
+            omit:{
+                createdAt:true,
+                updatedAt:true,
+                password:true    
+            }
+        }) 
+    } ,
+    async userArea(id:string){
+        return prisma.user.findUnique({
+            where:{id:id},
+            omit:{
+                createdAt:true,
+                updatedAt:true,
+                password:true    
+            }
+        }) 
+    }, 
+
+    async update(id:string, data:updateUserDTO){
+        
+        return prisma.user.update({
+            where:{id:id},
+            data
+        }) 
     } 
 }

@@ -7,6 +7,7 @@ import JWT from "jsonwebtoken";
 import type { NextFunction, Request, Response } from "express";
 import type { User } from "../generated/prisma/client.js";
 
+
 dotenv.config(); 
 
 const JWT_SECRET = process.env.JWT_SECRET as string;
@@ -23,6 +24,7 @@ const options = {
 passport.use(
   new JWTStragy(options, async (payload, done) => {
     const user = await userRepository.findById(payload.id);
+    
     if (user) {
       return done(null, user);
     } else {
@@ -40,9 +42,18 @@ export const privateRoute = (
   res: Response,
   next: NextFunction,
 ) => {
-  passport.authenticate("jwt", (err: Error, user:User) => {
-    req.user = user.id ? user : undefined;
-    return user ? next() : next(new AppError("Não autorizado", 403));
-  })(req, res, next);
+     passport.authenticate("jwt", (err: Error, user:User) => {
+    if(err){
+      return next(err)
+    }
+    if(user && user.id){
+       req.user = user
+    return next()
+    }else{
+      return res.status(401).json({ message: "Não autorizado" })
+    }
+  }
+  
+ )(req, res, next);
 };
 export default passport;

@@ -1,40 +1,4 @@
-# Relacionamentos
 
-## Usuário × Família
-
-### Cardinalidade
-
-N : N
-
-Implementado através da entidade **FamíliaUsuário**.
-
-### Regras
-
-- Um usuário pode participar de várias famílias.
-- Uma família pode possuir vários usuários.
-- O relacionamento armazena o perfil do membro dentro da família.
-- Apenas Administrador da Família pode gerenciar membros.
-
----
-
-## Usuário × Fonte de Renda
-
-### Cardinalidade
-
-1 : N
-
-### Regras
-
-- Um usuário pode possuir diversas fontes de renda.
-- Toda fonte de renda pertence exclusivamente a um usuário.
-
----
-
-## Usuário × Despesa
-
-### Cardinalidade
-
-1 : N
 
 ### Regras
 
@@ -117,12 +81,6 @@ Visíveis para todos os membros da família.
 
 ---
 
-## Fontes de Renda
-
-Visíveis apenas para o proprietário.
-
----
-
 ## Faxinas
 
 Visíveis para todos os membros da família.
@@ -139,7 +97,6 @@ Cada usuário visualiza somente suas próprias notificações.
 
 Usuário
 │
-├── Fonte de Renda
 ├── Despesas Individuais
 ├── Notificações
 │

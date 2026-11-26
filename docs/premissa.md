@@ -7,9 +7,7 @@ Desenvolver um sistema para gerenciamento financeiro doméstico que permita cont
 O sistema deverá possibilitar:
 
 - Cadastro de usuários.
-- Cadastro de famílias (grupos).
 - Controle de despesas individuais e familiares.
-- Controle de fontes de renda.
 - Controle de despesas parceladas.
 - Controle de pagamento de contas.
 - Lembretes automáticos de vencimentos.
@@ -26,21 +24,9 @@ Possui acesso administrativo ao sistema.
 Pode:
 
 - Gerenciar usuários.
-- Gerenciar famílias.
 - Gerenciar permissões.
 - Acessar funcionalidades administrativas.
 
-## Administrador da Família
-
-Possui poderes administrativos apenas dentro das famílias em que é administrador.
-
-Pode:
-
-- Adicionar membros.
-- Remover membros.
-- Gerenciar despesas familiares.
-- Gerenciar faxinas.
-- Receber notificações da família.
 
 ## Membro
 
@@ -68,9 +54,7 @@ Pode:
 | RF08 | Enviar lembretes de pagamento |
 | RF09 | Cadastrar faxina |
 | RF10 | Enviar lembrete de faxina |
-| RF14 | Cadastrar fonte de renda |
-| RF15 | Editar fonte de renda |
-| RF16 | Excluir fonte de renda |
+
 
 ---
 

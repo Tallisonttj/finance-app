@@ -66,27 +66,6 @@ Caso seja parcelada:
 
 ---
 
-## Fonte de Renda
-
-### Atributos
-
-| Campo | Tipo |
-|--------|------|
-| id | UUID |
-| descricao | String |
-| valor | Decimal |
-| tipo | Enum |
-| usuarioId | UUID |
-| criadoEm | DateTime |
-
-### Tipo
-
-- Salário
-- Benefício
-- Extra
-- Outro
-
----
 
 ## Faxina
 
@@ -112,25 +91,6 @@ Caso seja parcelada:
 
 ---
 
-## FamíliaUsuário
-
-### Atributos
-
-| Campo | Tipo |
-|--------|------|
-| id | UUID |
-| membroId | UUID |
-| familiaId | UUID |
-| perfilNaFamilia | Enum |
-| entrouEm | DateTime |
-
-### Perfil
-
-- Membro
-- Administrador da Família
-
----
-
 ## Notificação
 
 ### Atributos
@@ -149,4 +109,3 @@ Caso seja parcelada:
 
 - Pagamento
 - Faxina
-- Sistema
