@@ -1,5 +1,4 @@
 
-
 #!/bin/sh
 
 set -e
@@ -17,5 +16,3 @@ npx prisma migrate dev
 echo "==> Iniciando a aplicação em modo dev (Nodemon)..."
 
 npm run dev
-
-

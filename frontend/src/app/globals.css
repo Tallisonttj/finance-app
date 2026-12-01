@@ -5,3 +5,9 @@ body {
   padding: 0;
   font-family: 'Inter', sans-serif;
 }
+
+@theme{
+      --color-primary: #124750;
+      --color-secundary: #ffffff;
+      --color-hover: #b2d8d8;
+}

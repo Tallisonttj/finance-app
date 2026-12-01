@@ -52,5 +52,11 @@ export const userRepository = {
             where:{id:id},
             data
         }) 
+    }, 
+    async delete(id:string){
+        
+        return prisma.user.delete({
+            where:{id:id},
+        }) 
     } 
 }

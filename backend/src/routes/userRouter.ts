@@ -10,6 +10,7 @@ router.post('/login',userControllers.login )
 router.get('/list',privateRoute, userControllers.listUsers )
 router.get('/userArea/:id',privateRoute, userControllers.userArea )
 router.put('/userArea/:id',privateRoute, handlePhotoUpload, userControllers.updateUser )
+router.delete('/userArea/:id',privateRoute, userControllers.delete )
 
 
 export default router

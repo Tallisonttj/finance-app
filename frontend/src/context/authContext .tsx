@@ -1,4 +1,5 @@
 "use client";
+import { getLocaleStorage } from "@/utils/authSotarage";
 import {
   createContext,
   ReactNode,
@@ -6,32 +7,28 @@ import {
   useState,
 } from "react";
 
-type Token = {
-  token: string;
-  setToken: (t: string) => void;
-  id: string;
-  setId: (e: string) => void;
+type authType = {
+  token:string | null
+  id:string | null
+}
+
+type authToken = {
+  authToken:authType
+  setAuthToken: ({}:authType) => void;
 };
 
-export const TOKEN_KEY = "tokenbackend";
-export const ID_KEY = "idbackend";
 
-export const AuthContext = createContext<Token | null>(null);
+
+export const AuthContext = createContext<authToken | null>(null);
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [token, setToken] = useState(() =>
-    typeof window !== "undefined"
-      ? (localStorage.getItem(TOKEN_KEY) as string)
-      : "",
+  const [authToken, setAuthToken] = useState<authType>({
+     token: getLocaleStorage().token,
+     id: getLocaleStorage().id
+    }
   );
-  const [id, setId] = useState(() =>
-    typeof window !== "undefined"
-      ? (localStorage.getItem(ID_KEY) as string)
-      : "",
-  );
-
   return (
-    <AuthContext.Provider value={{ token, setToken, id, setId }}>
+    <AuthContext.Provider value={{authToken, setAuthToken}}>
       {children}
     </AuthContext.Provider>
   );

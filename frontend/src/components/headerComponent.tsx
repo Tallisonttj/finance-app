@@ -1,4 +1,5 @@
-import { TOKEN_KEY } from "@/context/authContext ";
+
+import { clearStorage } from "@/utils/authSotarage";
 import { Avatar, Box, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -22,7 +23,7 @@ export const HeaderComponent = ({ avatar, name }: Props) => {
         gap: "10px",
         alignItems: "center",
         backgroundColor: "primary.main",
-        padding: "25px",
+        padding: "40px",
       }}
     >
       <Typography variant="h6" sx={{ color: "white", fontWeight: "bold" }}>
@@ -36,7 +37,7 @@ export const HeaderComponent = ({ avatar, name }: Props) => {
         <Typography
           variant="button"
           component='button'
-          onClick={() =>  {localStorage.removeItem(TOKEN_KEY), rouuter.push('/') }}
+          onClick={() =>  {clearStorage(), rouuter.push('/') }}
           sx={{
             color: "primary.main",
             height: 30,

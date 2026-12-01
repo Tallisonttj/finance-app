@@ -93,5 +93,9 @@ export const userService = {
     await fs.unlink(photoFile.path).catch(() => {});
     throw err;
   }
+    },
+    
+    deleteUser: async (id:string) => {
+      userRepository.delete(id)
     }
 }

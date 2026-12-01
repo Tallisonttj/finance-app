@@ -1,9 +1,8 @@
 import { Box, Typography, Button } from "@mui/material";
-import { Background } from "../../components/backgroundComponet";
+import { Background } from "../../components/backgroundComponent";
 import { LoginPage } from "./login/page";
 
 export default function Page() {
-
   return (
     <div className="flex w-full h-screen mx-auto ">
       <div className="flex-1 hidden lg:flex">
@@ -22,9 +21,8 @@ export default function Page() {
             mx: "auto",
             mt: 4,
           }}
-          
         >
-          <LoginPage/>
+          <LoginPage />
         </Box>
       </div>
     </div>

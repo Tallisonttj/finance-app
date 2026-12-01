@@ -1,7 +1,7 @@
 import { LoginDTO } from "../schemas/userSchemasFront";
 import { api } from "./api";
 import { errorFuncionAxios } from "@/utils/errorAxiosFuncion";
-import { ID_KEY, TOKEN_KEY } from "@/context/authContext ";
+
 
 export const loginService = async (dados: LoginDTO) => {
   // criamos uma função que recebe o schema do zod

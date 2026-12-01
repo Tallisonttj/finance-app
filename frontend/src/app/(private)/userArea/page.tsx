@@ -1,10 +1,9 @@
 "use client";
-
-import { areaUserService, updateUserService } from "@/api/userService";
 import { HeaderComponent } from "@/components/headerComponent";
-import { ID_KEY, TOKEN_KEY, useAuth } from "@/context/authContext ";
-import { updateUserDTO, updateUserSchema } from "@/schemas/userSchemasFront";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { ModalComponent } from "@/components/modalComponent";
+import useUserArea from "@/hooks/useUserArea";
+import { clearStorage } from "@/utils/authSotarage";
+
 import {
   Alert,
   Avatar,
@@ -14,9 +13,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import { useRouter } from "next/navigation";
-import { ChangeEvent, useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
 
 type UserArea = {
   id: string;
@@ -28,125 +25,68 @@ type UserArea = {
 };
 
 const UserArea = () => {
-  const router = useRouter();
-  const authCtx = useAuth();
-  const [getList, setGetlist] = useState<updateUserDTO>();
-  const [file, setFile] = useState<File>();
-  const [getfile, setGetfile] = useState("");
-  const [successPage, setSuccessPage] = useState(false);
-  const [erroPage, setErrorPage] = useState(false);
-  const [msg, setmsg] = useState("");
-
-  const API_URL = "http://localhost:3000";
-  const isAuthenticated = !!authCtx?.token;
-  const {
-    register, //pegamos register
-    handleSubmit,
-    setValue, // pegamos handleSubmit função para enviar
-    formState: { errors },
-    reset, // pegamos os erros se a gente quiser mostrar
-  } = useForm({
-    resolver: zodResolver(updateUserSchema), // dentro do useForm a gente importa o resolver, escolhe o zodResolver e pega o Schema do zod que a gente vai usar
-  });
-
-  const get = async () => {
-    if (isAuthenticated) {
-      const userArea = await areaUserService(authCtx?.id as string);
-      setGetlist(userArea);
-    } else {
-      router.push("/");
-    }
-  };
-
-  const updateUser = async (data: updateUserDTO) => {
-    setSuccessPage(false); //zeramos todos os states
-    setErrorPage(false); //zeramos todos os states
-    setmsg(""); // zeramos todos os states de mensagem ou modal
-
-    try {  
-      let update = await updateUserService(
-        authCtx?.id as string,
-        data,
-        file as File,
-      );
-      setSuccessPage(true);
-      setmsg("Usuario atualizado");
-      localStorage.setItem(TOKEN_KEY, update?.token);
-      localStorage.setItem(ID_KEY, update?.id);
-      authCtx?.setId(localStorage.getItem(ID_KEY) as string);
-      authCtx?.setToken(localStorage.getItem(TOKEN_KEY) as string);
-    } catch (error: any) {
-      setErrorPage(true); // se der errado o modal de erro aparece
-      setmsg(error.message); // definimos a mensagem de erro!
-    }
-  };
-
-  const pegarUrl = (e: ChangeEvent<HTMLInputElement>) => {
-    setSuccessPage(false); //zeramos todos os states
-    setErrorPage(false); //zeramos todos os states
-    setmsg(""); // zeramos todos os states de mensagem ou modal
-    if (
-      e.target?.files &&
-      e.target.files.length > 0 &&
-      e.target.files[0] !== null
-    ) {
-      const arquivo = e.target.files[0];
-      const allowed = ["image/jpg", "image/jpeg", "image/png"];
-      if (allowed.includes(arquivo.type)) {
-        const urlTemporaria = URL.createObjectURL(arquivo);
-        setFile(arquivo);
-        setGetfile(urlTemporaria);
-        setValue("photo", arquivo.name);
-      } else {
-        setErrorPage(true);
-        setmsg("Tipo de arquivo não permitido");
-      }
-    }
-  };
-  useEffect(() => {
-    get();
-  }, []);
-  useEffect(() => {
-    if (getList) {
-      reset(getList);
-    }
-  }, [getList, reset]);
-
+  const [delModal, setDelModal] = useState(false)
+  const area = useUserArea();
   return (
-    <div className="mx-auto w-screen">
+  <>
+   {area.isAuthenticated && area.getList && (
+    <div className="mx-auto w-screen flex flex-col">
       <div>
-        <HeaderComponent name={getList?.name as string}></HeaderComponent>
+        <HeaderComponent name={area.getList?.name as string} avatar={area.PhotoPreview}></HeaderComponent>
       </div>
-      <div>
-        {isAuthenticated && getList && (
+      <div className="flex flex-col">
           <form
             className="flex flex-col mx-auto max-w-xl p-10 justify-items-start  gap-5 "
-            onSubmit={handleSubmit(updateUser, (errors) =>
+            onSubmit={area.handleSubmit(area.updateUser, (errors) =>
               console.log("O Zod barrou aqui:", errors),
             )}
           >
-            <div className="relative flex items-center mx-auto">
-              <Avatar
-                sx={{ width: 120, height: 120 }}
-                src={`${getfile ? getfile : `${API_URL}/photos/${getList.photo}`}`}
-              />
-              <div className="flex opacity-0 absolute inset-0 justify-center items-center w-30 h-30 rounded-full bg-black/30 hover:opacity-100">
-                <input
-                  {...register("photo")}
-                  type="file"
+            <div className="relative flex flex-col gap-2 items-center mx-auto">
+              <div>
+                <Avatar
+                  sx={{ width: 120, height: 120 }}
+                  src={area.PhotoPreview}
+                />
+                <div
+                  className={`flex opacity-0 absolute inset-0 justify-center items-center w-30 h-30 rounded-full bg-black/30 hover:opacity-100`}
+                >
+                  <input
+                    {...area.register("photo")}
+                    type="file"
+                    className="hidden"
+                    id="arquivo"
+                    onChange={(e) => {
+                      area.pegarUrl(e);
+                    }}
+                  />
+                  <Typography
+                    variant="caption"
+                    component="label"
+                    htmlFor="arquivo"
+                    sx={{ color: "white", display: "flex" }}
+                  >
+                    Alterar foto
+                  </Typography>
+                </div>
+              </div>
+              <div className={`${area.removePhotoArea? "flex" : "hidden"} bg-red-700 p-1 rounded-full hover:bg-red-900
+              `}>
+                <button
+                  {...area.register("photo")}
+                  type="button"
                   className="hidden"
-                  id="arquivo"
-                  onChange={(e) => {
-                    pegarUrl(e);
+                  id="remove"
+                  onClick={() => {
+                    area.removePhoto();
                   }}
                 />
                 <Typography
                   variant="caption"
                   component="label"
-                  htmlFor="arquivo"
-                  sx={{ color: "white" }}
+                  htmlFor="remove"
+                  sx={{ color: "white", display:"flex" }}
                 >
-                  Alterar foto
+                  Remover foto
                 </Typography>
               </div>
             </div>
@@ -155,21 +95,22 @@ const UserArea = () => {
                 Nome
               </InputLabel>
               <TextField
-                {...register("name")}
+                {...area.register("name")}
                 variant="standard"
-                error={!!errors.name}
-                helperText={errors.name?.message}
+                error={!!area.errors.name}
+                helperText={area.errors.name?.message}
               />
             </div>
+
             <div className="flex flex-col">
               <InputLabel sx={{ color: "primary.main", fontWeight: "bold" }}>
                 CPF
               </InputLabel>
               <TextField
-                {...register("cpf")}
+                {...area.register("cpf")}
                 variant="standard"
-                error={!!errors.cpf}
-                helperText={errors.cpf?.message}
+                error={!!area.errors.cpf}
+                helperText={area.errors.cpf?.message}
               />
             </div>
             <div className="flex flex-col">
@@ -177,17 +118,17 @@ const UserArea = () => {
                 E-mail
               </InputLabel>
               <TextField
-                {...register("email")}
+                {...area.register("email")}
                 variant="standard"
-                error={!!errors.email}
-                helperText={errors.email?.message}
+                error={!!area.errors.email}
+                helperText={area.errors.email?.message}
               />
             </div>
             <div className="items-center">
               <InputLabel sx={{ color: "primary.main", fontWeight: "bold" }}>
                 Profile
               </InputLabel>
-              <NativeSelect {...register("profile")}>
+              <NativeSelect {...area.register("profile")}>
                 <option value={"MEMBER"}>PADRÃO</option>
                 <option value={"ADMIN"}>ADMIN</option>
               </NativeSelect>
@@ -198,6 +139,8 @@ const UserArea = () => {
               </Button>
               <Button
                 variant="contained"
+                type="button"
+                onClick={area.cancelUpdate}
                 sx={{
                   backgroundColor: "white",
                   color: "primary.main",
@@ -209,28 +152,38 @@ const UserArea = () => {
                 Cancelar
               </Button>
             </div>
-            {erroPage && (
+            {area.erroPage && (
               <Alert
                 sx={{ cursor: "pointer" }}
                 severity="error"
-                onClick={() => setErrorPage(false)}
+                onClick={() => area.setErrorPage(false)}
               >
-                {msg}
+                {area.msg}
               </Alert>
             )}
-            {successPage && (
+            {area.successPage && (
               <Alert
                 sx={{ cursor: "pointer" }}
                 severity="success"
-                onClick={() => setSuccessPage(false)}
+                onClick={() => area.setSuccessPage(false)}
               >
-                {msg}
+                {area.msg}
               </Alert>
             )}
           </form>
-        )}
+      <div className="flex mx-auto my-3">
+      <Button sx={{color: 'primary-main', fontWeight:'bold'}} variant='contained' type="button" onClick={
+        () => setDelModal(true)
+      }>
+        Deletar Conta
+      </Button>
       </div>
-    </div>
+      {delModal && 
+      <ModalComponent msg={"Tem certeza que deseja excluir este usuario?"} yesFuncion={() => { area.deleteUser()}} noFuncion={() => setDelModal(false)}/>
+      }
+      </div>
+    </div>)}
+  </>
   );
 };
 export default UserArea;
