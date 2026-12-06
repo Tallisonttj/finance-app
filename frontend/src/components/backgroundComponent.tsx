@@ -6,7 +6,7 @@ export const Background = () => {
 
     return (
 
-        <div className="relative h-screen bg-[#124750] w-full  flex justify-center items-center rounded-br-4xl rounded-tr-4xl shadow-black shadow-xl">
+        <div className="relative h-screen bg-primary w-full  flex justify-center items-center rounded-br-4xl rounded-tr-4xl shadow-black shadow-xl">
            <Image
         src="/background.png"
         alt="plano de fundo ttj"

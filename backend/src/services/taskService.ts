@@ -66,6 +66,7 @@ export const taskService = {
             tipoConta: "FAMILIAR",
             transactionGruopID: uuidUnico,
             valorParcela: hasTask.valor,
+            formaDePagamento:'DEBITO',
             user: {
               connect: {
                 id: hasTask.userId,

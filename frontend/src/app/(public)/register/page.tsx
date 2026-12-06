@@ -3,14 +3,13 @@
 import { Alert, Box, Button, TextField } from "@mui/material";
 import Image from "next/image";
 import { Background } from "@/components/backgroundComponent";
-import useRegisterArea from "@/hooks/useRegisterArea";
+import useRegisterArea from "@/hooks/userHooks/useRegisterArea";
 
 const registerPage = () => {
   const registerArea = useRegisterArea();
-
   return (
     <div className="flex h-full w-full mx-auto">
-      <div className="flex-1">
+      <div className="hidden lg:flex-1">
         <Background />
       </div>
       <div className="flex-1 h-screen">
@@ -34,7 +33,7 @@ const registerPage = () => {
             },
           }}
           onSubmit={registerArea.handleSubmit(registerArea.enviarForm)} // usamos a função para enviar o forms
-          className=" flex flex-col mx-auto items-center gap-2"
+          className="flex flex-col mx-auto items-center gap-2"
         >
           <Image src="/ttjlogo.png" alt="logo-ttj" width={120} height={120} />
           <TextField
@@ -72,9 +71,13 @@ const registerPage = () => {
             label="Senha"
           />
 
-          <Button sx={{color: 'primary-main', fontWeight:'bold'}} variant='contained' type="submit">
-        Enviar
-      </Button>
+          <Button
+            sx={{ color: "primary-main", fontWeight: "bold" }}
+            variant="contained"
+            type="submit"
+          >
+            Enviar
+          </Button>
           {registerArea.erroPage && (
             <Alert
               sx={{ cursor: "pointer" }}

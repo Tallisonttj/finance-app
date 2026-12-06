@@ -12,7 +12,9 @@ export const transactionRepository = {
         })
      }, 
     async listTransaction(){
-        return prisma.transaction.findMany({})
+        return prisma.transaction.findMany({
+        
+        })
      }, 
     async getidGroup(id:string){
         return prisma.transaction.findFirst({

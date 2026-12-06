@@ -30,8 +30,8 @@ export const userControllers = {
     return res.status(200).json(login);
   },
 
-  listUsers: async (req: Request, res: Response) => {
-    const list = await userService.get();
+  allUsers: async (req: Request, res: Response) => {
+    const list = await userService.getAllUsers();
     return res.status(200).json(list);
   },
   userArea: async (req: Request, res: Response) => {

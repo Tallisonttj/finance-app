@@ -32,7 +32,7 @@ export const HeaderComponent = ({ avatar, name }: Props) => {
       <Avatar src={avatar} component='button' sx={{cursor:'pointer'}} onClick={() => setLogout(!logOut)
       } />
       {logOut && 
-      <div className="fixed mx-auto flex shadow-gray-400 pt-3 shadow-md justify-between top-15 -right-2.5 h-40 w-30">
+      <div className="fixed z-1 bg-white mx-auto flex shadow-gray-400 pt-3 shadow-md justify-between top-20 -right-2.5 h-40 w-30">
         <span></span>
         <Typography
           variant="button"

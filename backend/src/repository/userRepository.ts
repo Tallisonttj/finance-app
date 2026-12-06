@@ -26,12 +26,19 @@ export const userRepository = {
             where:{id:id}
         })
     },
-    async list(){
+    async findByName(name:string){
+        return prisma.user.findFirst({
+            where:{name},
+            select:{
+                id:true
+            }
+        })
+    },
+    async AllUser(){
         return prisma.user.findMany({
-            omit:{
-                createdAt:true,
-                updatedAt:true,
-                password:true    
+            select:{
+              id:true,
+              name:true  
             }
         }) 
     } ,

@@ -70,8 +70,8 @@ export const userService = {
     
 
     },
-    get: async() =>{
-       return userRepository.list()
+    getAllUsers: async() =>{
+       return userRepository.AllUser()
     },
 
     userArea: async(id:string) =>{

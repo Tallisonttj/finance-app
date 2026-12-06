@@ -4,29 +4,32 @@ import type { Status } from "../generated/prisma/enums.js";
 import { prisma } from "../libs/prisma.js";
 import { categoryRepository } from "../repository/categoryRepository.js";
 import { transactionRepository } from "../repository/transactionRepository.js";
+import { userRepository } from "../repository/userRepository.js";
 import type { CreateTransactionDTO } from "../schemas/transactionSchemas.js";
 import { addMonths } from "date-fns";
 import {randomUUID} from "node:crypto"
 
 
 
-const createTransaction = async (data:CreateTransactionDTO, user:string) =>{
+const createTransaction = async (data:CreateTransactionDTO,) =>{
    
 
-    const result = prisma.$transaction(async (tx) => {
+ const result = await prisma.$transaction(async (tx) => {
  const { categoryName, ...transactionData } = data;
 
     const category = await categoryRepository.findFirst(categoryName);
+    
 
     let categoryId = category
       ? category.id
       : (await categoryRepository.create({ descrition: data.categoryName })).id;
+    const user =  await userRepository.findById(data.responsavel as string)
 
     const newData = {
       ...transactionData,
       user: {
         connect: {
-          id: user,
+          id: data.responsavel,
         },
       },
       category: {
@@ -49,11 +52,13 @@ const newTransaction = await transactionRepository.create({
         dtVencimento: dataValidade,
         parcelaAtual: i,
         valorParcela: valorParcela.toFixed(2),
-        transactionGruopID: uuidUnico
+        transactionGruopID: uuidUnico,
+        responsavelDivida: user?.name as string
       }, tx);
       createNewtransaction.push(newTransaction);
-      return createNewtransaction
+      
     }
+    return createNewtransaction
     } )
 
     return result;
@@ -63,18 +68,18 @@ const newTransaction = await transactionRepository.create({
 
 
 export const transactionService = {
-  create: async (data: CreateTransactionDTO, user: string) => {
-    const create = await createTransaction(data, user)
+  create: async (data: CreateTransactionDTO) => {
+    const create = await createTransaction(data)
     return create
   },
-  update: async (data: CreateTransactionDTO, user: string, idGroup:string) => {
+  update: async (data: CreateTransactionDTO,idGroup:string) => {
      const findGroup = await  transactionRepository.findGroupMany(idGroup)
      if(!findGroup || findGroup.length == 0){
         throw new AppError('Não existe essa transaction', 404)
      }
      const result = await prisma.$transaction( async(tx) =>{
       const del = await transactionRepository.deleteTransaction(idGroup, tx)
-      const create = await createTransaction(data, user)
+      const create = await createTransaction(data)
       return {del,create}
      })
       return result.create

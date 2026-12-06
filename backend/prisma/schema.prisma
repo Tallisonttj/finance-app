@@ -44,6 +44,7 @@ model Transaction {
   name String
   userId String
   user User @relation(fields: [userId], references: [id])
+  responsavel String
   categoryId String
   category Category @relation(fields: [categoryId], references: [id])
   responsavelDivida String
@@ -53,6 +54,7 @@ model Transaction {
   parcelaAtual Int @default(1)
   totalParcelas Int
   tipoConta TipoConta @default(INDIVIDUAL)
+  formaDePagamento String
   status Status @default(PENDENTE)
   createAt DateTime @default(now())
   updateAt DateTime @updatedAt

@@ -18,6 +18,17 @@ export const areaUserService = async (id:string) => {
      
    }
   }
+export const getAllusers = async () => { 
+    try {
+       const response = await api.get(`user/allUsers`, {
+       }) 
+       return response.data
+
+    } catch (error) { // se der erro a gente faz o passo a passo abaixo 
+      errorFuncionAxios(error)
+     
+   }
+  }
 export const updateUserService  = async (id:string, data:updateUserDTO, photo:File) => { 
     try {
        const formData = new FormData()

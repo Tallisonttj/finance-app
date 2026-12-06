@@ -12,6 +12,7 @@
     "dev": "npx nodemon -L --watch src --exec tsx src/server.ts"
   },
   "devDependencies": {
+    "@prisma/prisma7": "^7.10.1",
     "@types/bcrypt": "^6.0.0",
     "@types/cors": "^2.8.19",
     "@types/date-fns": "^2.5.3",

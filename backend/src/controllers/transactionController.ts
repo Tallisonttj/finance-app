@@ -11,13 +11,12 @@ export const transactionController = {
   createTransaction: async (req: Request, res: Response )=> {
     
       const body = createTransaction.parse(req.body);
-      const userId = req.user?.id
-      if(userId){
-         const transaction = await transactionService.create(body, userId);
+      
+         const transaction = await transactionService.create(body);
         res.status(201).json({
         transaction,
       })
-      }
+      
     
 
   },
@@ -28,7 +27,7 @@ export const transactionController = {
       const userId = req.user?.id
       console.log(id)
       if(userId){
-      const updateTransaction = await transactionService.update(body, userId, id as string);
+      const updateTransaction = await transactionService.update(body, userId);
       res.status(201).json(
         updateTransaction,
       );

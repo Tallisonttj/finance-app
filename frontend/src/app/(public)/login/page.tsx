@@ -1,6 +1,6 @@
 "use client";
 
-import useLoginArea from "@/hooks/useLoginArea";
+import useLoginArea from "@/hooks/userHooks/useLoginArea";
 import { Alert, Box, Button, TextField, Typography } from "@mui/material";
 import Image from "next/image";
 export const LoginPage = () => {
@@ -38,7 +38,11 @@ export const LoginPage = () => {
         label="Senha"
       />
 
-      <Button sx={{color: 'primary-main', fontWeight:'bold'}} variant='contained' type="submit">
+      <Button
+        sx={{ color: "primary-main", fontWeight: "bold" }}
+        variant="contained"
+        type="submit"
+      >
         Entrar
       </Button>
       {login.erroPage && (
